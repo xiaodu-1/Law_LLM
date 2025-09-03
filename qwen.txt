@@ -1,0 +1,41 @@
+webUI
+
+python web_demo.py  --server-name 0.0.0.0 -c D:\dgl\Qwen-main\Qwen-1_8B-Chat
+python web_demo.py  --server-name 0.0.0.0 -c D:\dgl\Qwen-main\Qwen-main\output_qwen\checkpoint-7000
+python web_demo.py  --server-name 0.0.0.0 -c D:\dgl\Qwen-main\Qwen-7B-Chat-Int4
+
+
+export HF_ENDPOINT=https://hf-mirror.com
+
+训练
+bash finetune/finetune_lora_single_gpu.sh 
+
+在bash中激活虚拟环境
+
+source activate qwen
+
+合并模型
+
+使用量化后的模型微调后，不支持合并
+
+python lora_merge.py
+合并后的webui
+python web_demo.py  --server-name 0.0.0.0 -c D:/dgl/Qwen-main/Qwen-main/llm_model/qwen_1.8b_chat_law_qa_epoch12/
+
+python web_demo.py  --server-name 0.0.0.0 -c D:\dgl\Qwen-main\Qwen-main\llm_model\qwen_1.8b_chat_law_qa_epoch12_quantized2_model/
+python web_demo.py  --server-name 0.0.0.0 -c D:\dgl\Qwen-main\Qwen-main\llm_model\qwen_1.8b_chat_law_qa_epoch12_quantize3_model\
+python web_demo.py  --server-name 0.0.0.0 -c D:/dgl/Qwen-main/Qwen-main/llm_model/qwen_1.8b_chat_law_qa_newdata/
+
+http://dianzhi.www.sust.edu.cn/img/logo.png
+https://qianwen-res.oss-cn-beijing.aliyuncs.com/logo_qwen.jpg
+<p align="center"><img src="https://qianwen-res.oss-cn-beijing.aliyuncs.com/logo_qwen.jpg" style="height: 80px"/><p>""")
+
+量化
+
+python run_gptq.py --model_name_or_path D:/dgl/Qwen-main/Qwen-main/llm_model/qwen_1.8b_chat_law_qa_epoch12/ --data_path D:/dgl/Qwen-main/Qwen-main/dataset/train_data_law.json --out_path D:/dgl/Qwen-main/Qwen-main/llm_model/qwen_1.8b_chat_law_qa_epoch12_quantized_model --max_len 512 --bits 4 --group-size 128
+
+
+
+python run_gptq.py --model_name_or_path D:/dgl/Qwen-main/Qwen-main/llm_model/qwen_1.8b_chat_law_qa_epoch12/ --data_path D:/dgl/Qwen-main/Qwen-main/dataset/train_data_law.json --out_path D:/dgl/Qwen-main/Qwen-main/llm_model/qwen_1.8b_chat_law_qa_epoch12_int8_model --max_len 512 --bits 8 --group-size 128
+
+
